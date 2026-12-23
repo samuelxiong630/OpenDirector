@@ -422,6 +422,23 @@ export const PROVIDER_PRESETS: ProviderPreset[] = [
     modelsByKind: { video: ["doubao-seedance-2-0-260128"] },
   },
   {
+    id: "loopling",
+    logoOrganization: "loopling",
+    name: "loopling",
+    kinds: ["video"],
+    url: "https://loopling.ai/v1",
+    protocol: "loopling",
+    connectionType: "api",
+    authMode: "bearer",
+    modelsByKind: {
+      video: [
+        "pixverse-v7", "omni-1.2-flash", "seedance-2.6", "seedance-2.6-flash", "muse-video-2",
+        "kling-4.5", "kling-4.0", "seedance-2.0-mini", "happywan", "magi-2",
+        "seedance-2.5-flash", "seedance-2.5", "seedance-2.0", "seedance-2.0-fast",
+      ],
+    },
+  },
+  {
     id: "ark-content",
     logoOrganization: "ByteDance-Seed",
     name: "火山方舟 / 内容生成",

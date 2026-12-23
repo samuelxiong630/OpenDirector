@@ -50,7 +50,7 @@ export const settings = {
   "settings.watermarkOn": "Current: no watermark",
   "settings.watermarkOff": "Current: watermark present",
   "settings.generatedVideoLimit": "Generated video save limit",
-  "settings.generatedVideoLimitHint": "Applies to original MP4 results from vLLM-Omni and FastH3-Omni. Leave free disk space of about three times the result size.",
+  "settings.generatedVideoLimitHint": "Applies to original MP4 results from vLLM-Omni, FastH3-Omni and loopling. Leave free disk space of about three times the result size.",
   "settings.generatedVideoLimitSize": "{limit} MiB",
   "settings.generatedVideoLimitReceived": "Received at least {bytes} bytes, above the {limit} MiB save limit. The total size is unknown. Raise the limit in General settings, then resume the original task without generating again.",
   "settings.generatedVideoLimitLegacy": "The generated video is above the {limit} MiB save limit. Raise it in General settings, then resume the original task without generating again.",

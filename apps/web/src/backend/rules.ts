@@ -104,6 +104,7 @@ export interface ModelConfig {
     | "higgsfield_open"
     | "sandai_magi"
     | "opendev_magi"
+    | "loopling"
     | "minimax_video_v2"
     | "happywan_video"
     | "bailian_image"

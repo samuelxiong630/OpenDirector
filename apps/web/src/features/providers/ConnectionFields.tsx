@@ -26,6 +26,7 @@ const protocolLabels: Record<string, MessageKey> = {
   openrouter: "models.protocolOption.openrouterVideo",
   sandai_magi: "models.protocolOption.sandMagi",
   opendev_magi: "models.protocolOption.opendevMagi",
+  loopling: "models.protocolOption.looplingVideo",
   bigmodel_video: "models.protocolOption.bigmodelVideo",
   volcengine: "models.protocolOption.volcengine",
   vllm_omni_segmentation: "models.protocolOption.segmentation",

@@ -51,7 +51,7 @@ export const settings = {
   "settings.watermarkOn": "当前：无水印",
   "settings.watermarkOff": "当前：有水印",
   "settings.generatedVideoLimit": "生成视频保存上限",
-  "settings.generatedVideoLimitHint": "仅适用于 vLLM-Omni 和 FastH3-Omni 返回的 MP4 原件。保存时请预留约三倍文件大小的磁盘空间。",
+  "settings.generatedVideoLimitHint": "仅适用于 vLLM-Omni、FastH3-Omni 和 loopling 返回的 MP4 原件。保存时请预留约三倍文件大小的磁盘空间。",
   "settings.generatedVideoLimitSize": "{limit} MiB",
   "settings.generatedVideoLimitReceived": "已接收至少 {bytes} 字节，超过 {limit} MiB 的保存上限；成片总大小未知。请在通用设置调高上限后恢复原任务，无需重新生成。",
   "settings.generatedVideoLimitLegacy": "生成视频超过 {limit} MiB 的保存上限。请在通用设置调高上限后恢复原任务，无需重新生成。",

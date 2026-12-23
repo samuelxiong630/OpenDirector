@@ -14,6 +14,7 @@ const BY_MESSAGE: Record<string, MessageKey> = {
   "Harness 未返回可用的生成结果。": "models.harness.generationFailed",
   "当前 Codex 模型不支持图片输入，请在 Codex 中选择支持图片的模型。": "models.harness.referenceImageUnsupported",
   "原请求的 Higgsfield API Key ID 已变化，请恢复原连接后再恢复任务。": "errors.generationFailure.higgsfieldAccount",
+  "原请求使用的 loopling API Key 已变化，请恢复原 Key 后再恢复任务。": "errors.generationFailure.looplingKey",
   "供应商判定提示词或参考图片违反内容政策，已拒绝生成。": "errors.generationFailure.policy",
   "生成服务拒绝了输入内容或参数。": "errors.generationFailure.input",
   "所选音色不存在或不可用。": "errors.generationFailure.voiceNotFound",

@@ -552,7 +552,7 @@ class Job(ProjectEntity):
         if self.status == 'succeeded' and self.asset is None:
             raise ValueError('Successful jobs require an actual output asset')
         if self.errorDetails and self.errorDetails.category == 'submission_unknown':
-            replay = (self.inputSnapshot.model.protocol == 'higgsfield_open' and self.recovery == 'submit'
+            replay = (self.inputSnapshot.model.protocol in {'higgsfield_open', 'loopling'} and self.recovery == 'submit'
                       and self.errorDetails.stage == 'submit' and not self.externalTaskId)
             review = self.recovery == 'review' and not self.resumeAllowed
             if self.status in {'queued', 'running', 'succeeded'} or not (replay or review):
