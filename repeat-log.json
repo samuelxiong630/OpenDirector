@@ -1,0 +1,129 @@
+[
+ {
+  "step": "the clip's settings, by hand",
+  "at": 17.4,
+  "parameters": {
+   "generateAudio": false,
+   "videoMode": "first_frame",
+   "durationSeconds": 4,
+   "aspectRatio": "16:9",
+   "resolution": "480P"
+  },
+  "composer": "No First frame start-frame.png Add image reference… No Last frame start-frame.png Add image reference… ​The paper boat drifts slowly across the pond in the morning light. pixverse-v7 16:9 · 480P Universal reference First and last frames 4 seconds @"
+ },
+ {
+  "step": "loopling took the order, its answer is lost",
+  "at": 20.6,
+  "status": "interrupted",
+  "category": "submission_unknown",
+  "generation": null
+ },
+ {
+  "step": "Check the original task again pressed",
+  "at": 28.3
+ },
+ {
+  "step": "the repeat found the generation",
+  "at": 30.6,
+  "status": "running",
+  "generation": "vgen_ef75fd59-a044-4b10-80f2-3789beed6123",
+  "sameJob": true
+ },
+ {
+  "step": "the job has ended",
+  "at": 108.5,
+  "status": "succeeded",
+  "jobs": 1
+ },
+ {
+  "step": "the saved clip",
+  "at": 118.8,
+  "bytes": 2570801,
+  "streams": [
+   {
+    "codec_name": "h264",
+    "codec_type": "video",
+    "width": 854,
+    "height": 480,
+    "duration": "4.016667"
+   }
+  ]
+ },
+ {
+  "step": "the two answers of loopling to the one order",
+  "answers": [
+   {
+    "key": "5b72e034-4348-51d3-be89-6ebf1e758267",
+    "body": {
+     "model": "pixverse-v7",
+     "prompt": "The paper boat drifts slowly across the pond in the morning light.",
+     "duration": 4,
+     "resolution": "480p",
+     "metadata": {
+      "client": "OpenDirector"
+     },
+     "aspect_ratio": "16:9",
+     "generate_audio": false,
+     "first_frame_url": "file_bcd823803ee5664203320d72b995a569"
+    },
+    "status": 202,
+    "replayed": null,
+    "answer": {
+     "id": "vgen_ef75fd59-a044-4b10-80f2-3789beed6123",
+     "status": "queued",
+     "model": "pixverse-v7",
+     "created_at": "2026-12-26T00:17:04.981Z"
+    },
+    "reached_the_app": false
+   },
+   {
+    "key": "5b72e034-4348-51d3-be89-6ebf1e758267",
+    "body": {
+     "model": "pixverse-v7",
+     "prompt": "The paper boat drifts slowly across the pond in the morning light.",
+     "duration": 4,
+     "resolution": "480p",
+     "metadata": {
+      "client": "OpenDirector"
+     },
+     "aspect_ratio": "16:9",
+     "generate_audio": false,
+     "first_frame_url": "file_bcd823803ee5664203320d72b995a569"
+    },
+    "status": 202,
+    "replayed": "true",
+    "answer": {
+     "id": "vgen_ef75fd59-a044-4b10-80f2-3789beed6123",
+     "status": "running",
+     "model": "pixverse-v7",
+     "created_at": "2026-12-26T00:17:04.981Z"
+    },
+    "reached_the_app": true
+   }
+  ],
+  "uploads": [
+   "/v1/files"
+  ]
+ },
+ {
+  "step": "what the walk cost, by the key's own figure",
+  "usd": 0.11
+ },
+ {
+  "step": "the generation as loopling has it",
+  "receipt": {
+   "id": "vgen_ef75fd59-a044-4b10-80f2-3789beed6123",
+   "status": "succeeded",
+   "model": "pixverse-v7",
+   "created_at": "2026-12-26T00:17:04.981Z",
+   "completed_at": "2026-12-26T00:18:22.071Z",
+   "usd_payg_charged": 0.11,
+   "video": {
+    "resolution": "480p",
+    "aspect_ratio": "16:9",
+    "duration_seconds": 4,
+    "size_bytes": 2570801
+   }
+  }
+ }
+]

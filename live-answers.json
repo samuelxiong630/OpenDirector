@@ -1,0 +1,86 @@
+[
+ {
+  "id": "vgen_a1628f5b-c222-4edb-ab7f-1255a8e787ac",
+  "status": "succeeded",
+  "model": "happywan",
+  "created_at": "2026-12-25T22:16:52.764Z",
+  "completed_at": "2026-12-25T22:19:03.238Z",
+  "usd_payg_charged": 0.08,
+  "video": {
+   "resolution": "480p",
+   "aspect_ratio": "16:9",
+   "duration_seconds": 2,
+   "size_bytes": 1040494
+  }
+ },
+ {
+  "id": "vgen_b51754df-4b6f-4410-91ba-26eadfd4ca58",
+  "status": "succeeded",
+  "model": "pixverse-v7",
+  "created_at": "2026-12-25T22:16:53.372Z",
+  "completed_at": "2026-12-25T22:17:56.419Z",
+  "usd_payg_charged": 0.11,
+  "video": {
+   "resolution": "480p",
+   "aspect_ratio": "16:9",
+   "duration_seconds": 4,
+   "size_bytes": 2713849
+  }
+ },
+ {
+  "id": "vgen_8465e939-a043-4978-9cc7-51a53c6733de",
+  "status": "succeeded",
+  "model": "kling-4.5",
+  "created_at": "2026-12-25T22:16:56.443Z",
+  "completed_at": "2026-12-25T22:20:36.863Z",
+  "usd_payg_charged": 0.12,
+  "video": {
+   "resolution": "480p",
+   "aspect_ratio": "16:9",
+   "duration_seconds": 3,
+   "size_bytes": 763323
+  }
+ },
+ {
+  "id": "vgen_6c870a3f-c660-4a8f-a332-d014159b1345",
+  "status": "succeeded",
+  "model": "seedance-2.0-mini",
+  "created_at": "2026-12-25T22:18:16.715Z",
+  "completed_at": "2026-12-25T22:20:16.198Z",
+  "usd_payg_charged": 0.11,
+  "video": {
+   "resolution": "480p",
+   "aspect_ratio": "16:9",
+   "duration_seconds": 4,
+   "size_bytes": 781366
+  }
+ },
+ {
+  "id": "vgen_b1a4ea73-1d39-4902-b586-a2d5143483d0",
+  "status": "succeeded",
+  "model": "omni-1.2-flash",
+  "created_at": "2026-12-25T22:19:17.842Z",
+  "completed_at": "2026-12-25T22:19:37.052Z",
+  "usd_payg_charged": 0.17,
+  "video": {
+   "resolution": "720p",
+   "aspect_ratio": "16:9",
+   "duration_seconds": 3,
+   "size_bytes": 683258
+  }
+ },
+ {
+  "id": "vgen_eed9fe61-735f-4b02-8578-bd6af1500457",
+  "status": "succeeded",
+  "model": "magi-2",
+  "created_at": "2026-12-25T22:19:41.139Z",
+  "completed_at": "2026-12-25T22:21:58.762Z",
+  "usd_payg_charged": 0.25,
+  "video": {
+   "resolution": "1080p",
+   "aspect_ratio": "16:9",
+   "duration_seconds": 4,
+   "size_bytes": 17581659
+  }
+ }
+]

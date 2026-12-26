@@ -1,0 +1,93 @@
+[
+ {
+  "path": "/v1/files"
+ },
+ {
+  "path": "/v1/files"
+ },
+ {
+  "path": "/v1/video/generations",
+  "key": "b9ffc9bd…",
+  "body": {
+   "model": "happywan",
+   "prompt": "The paper boat drifts on across the pond as the light grows warmer.",
+   "duration": 2,
+   "resolution": "480p",
+   "metadata": {
+    "client": "OpenDirector"
+   },
+   "first_frame_url": "file_bcd823803ee5664203320d72b995a569",
+   "last_frame_url": "file_b95f702ee3a937d1d88379d281e1483a"
+  }
+ },
+ {
+  "path": "/v1/video/generations",
+  "key": "dd7c237d…",
+  "body": {
+   "model": "pixverse-v7",
+   "prompt": "Rain runs down a window at night, city lights blurred behind it.",
+   "duration": 4,
+   "resolution": "480p",
+   "metadata": {
+    "client": "OpenDirector"
+   },
+   "aspect_ratio": "16:9"
+  }
+ },
+ {
+  "path": "/v1/video/generations",
+  "key": "d4517c63…",
+  "body": {
+   "model": "kling-4.5",
+   "prompt": "Steam rises from a cup of tea on a wooden table.",
+   "duration": 3,
+   "resolution": "480p",
+   "metadata": {
+    "client": "OpenDirector"
+   },
+   "aspect_ratio": "16:9"
+  }
+ },
+ {
+  "path": "/v1/video/generations",
+  "key": "d17518ef…",
+  "body": {
+   "model": "seedance-2.0-mini",
+   "prompt": "Fallen maple leaves drift across a stone path.",
+   "duration": 4,
+   "resolution": "480p",
+   "metadata": {
+    "client": "OpenDirector"
+   },
+   "aspect_ratio": "16:9"
+  }
+ },
+ {
+  "path": "/v1/video/generations",
+  "key": "4c5573de…",
+  "body": {
+   "model": "omni-1.2-flash",
+   "prompt": "A lighthouse beam sweeps over a calm sea at dusk.",
+   "duration": 3,
+   "resolution": "720p",
+   "metadata": {
+    "client": "OpenDirector"
+   },
+   "aspect_ratio": "16:9"
+  }
+ },
+ {
+  "path": "/v1/video/generations",
+  "key": "4d78b8dd…",
+  "body": {
+   "model": "magi-2",
+   "prompt": "Waves roll over dark pebbles and pull back.",
+   "duration": 4,
+   "resolution": "1080p",
+   "metadata": {
+    "client": "OpenDirector"
+   },
+   "aspect_ratio": "16:9"
+  }
+ }
+]

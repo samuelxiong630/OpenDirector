@@ -1,0 +1,244 @@
+[
+ {
+  "step": "saved models",
+  "models": [
+   "pixverse-v7",
+   "omni-1.2-flash",
+   "seedance-2.6",
+   "seedance-2.6-flash",
+   "muse-video-2",
+   "kling-4.5",
+   "kling-4.0",
+   "seedance-2.0-mini",
+   "happywan",
+   "magi-2",
+   "seedance-2.5-flash",
+   "seedance-2.5",
+   "seedance-2.0",
+   "seedance-2.0-fast"
+  ],
+  "url": "https://loopling.ai/v1"
+ },
+ {
+  "step": "first clip",
+  "status": "succeeded",
+  "externalTaskId": "vgen_00000001",
+  "execution": {
+   "kind": "video",
+   "durationSeconds": 4,
+   "size": null,
+   "resolution": "720P",
+   "fps": null,
+   "numFrames": null,
+   "numInferenceSteps": null,
+   "guidanceScale": null,
+   "seed": null,
+   "watermark": null,
+   "generateAudio": true
+  }
+ },
+ {
+  "step": "the clip as OpenDirector serves it after the reload",
+  "file": "clip-with-sound.mp4",
+  "streams": [
+   {
+    "codec_name": "h264",
+    "codec_type": "video",
+    "width": 854,
+    "height": 480,
+    "duration": "4.021403"
+   },
+   {
+    "codec_name": "aac",
+    "codec_type": "audio",
+    "duration": "4.021333"
+   }
+  ],
+  "meanVolume": "-21.1 dB"
+ },
+ {
+  "step": "the answer to the second submission is lost",
+  "status": "interrupted",
+  "category": "submission_unknown",
+  "recovery": "submit"
+ },
+ {
+  "step": "the first repeat is refused",
+  "status": "interrupted",
+  "category": "submission_unknown",
+  "providerCode": "insufficient_ink",
+  "httpStatus": 402,
+  "recovery": "submit",
+  "resumeAllowed": true
+ },
+ {
+  "step": "a clip above the save limit",
+  "status": "failed",
+  "recovery": "remote",
+  "httpStatus": 413,
+  "videoSaveLimit": {
+   "limitBytes": 52428800,
+   "bytes": 52506878,
+   "sizeKind": "received"
+  },
+  "externalTaskId": "vgen_00000003"
+ },
+ {
+  "step": "the save limit",
+  "value": "256",
+  "hint": "Applies to original MP4 results from vLLM-Omni, FastH3-Omni and loopling. Leave free disk space of about three times the result size."
+ },
+ {
+  "step": "the same task after raising the limit",
+  "status": "succeeded",
+  "externalTaskId": "vgen_00000003",
+  "sameJob": true,
+  "assetBytes": 52506878
+ },
+ {
+  "step": "shapes offered for happywan",
+  "shapes": [
+   "Auto",
+   "21:9",
+   "16:9",
+   "4:3",
+   "1:1",
+   "3:4",
+   "9:16"
+  ]
+ },
+ {
+  "step": "clip between a first and a last frame",
+  "status": "succeeded",
+  "externalTaskId": "vgen_00000004"
+ },
+ {
+  "step": "the clip made with the sound off",
+  "file": "clip-without-sound.mp4",
+  "streams": [
+   {
+    "codec_name": "h264",
+    "codec_type": "video",
+    "width": 854,
+    "height": 480,
+    "duration": "4.000000"
+   }
+  ],
+  "meanVolume": "no audio"
+ },
+ {
+  "step": "submissions loopling received",
+  "posts": [
+   {
+    "key": "438553f6-2e13-5664-9a10-e3b1cb77c848",
+    "generation": "vgen_00000001",
+    "answer": 202,
+    "body": {
+     "model": "happywan",
+     "prompt": "A paper boat drifts across a calm pond at sunrise.",
+     "duration": 4,
+     "resolution": "720p",
+     "metadata": {
+      "client": "OpenDirector"
+     },
+     "aspect_ratio": "16:9"
+    }
+   },
+   {
+    "key": "cda88404-f7d9-5860-84cc-13261b5f44e9",
+    "generation": "vgen_00000002",
+    "answer": "lost",
+    "body": {
+     "model": "happywan",
+     "prompt": "A paper boat drifts across a calm pond at sunrise.",
+     "duration": 4,
+     "resolution": "720p",
+     "metadata": {
+      "client": "OpenDirector"
+     },
+     "aspect_ratio": "16:9"
+    }
+   },
+   {
+    "key": "cda88404-f7d9-5860-84cc-13261b5f44e9",
+    "generation": null,
+    "answer": 402,
+    "body": {
+     "model": "happywan",
+     "prompt": "A paper boat drifts across a calm pond at sunrise.",
+     "duration": 4,
+     "resolution": "720p",
+     "metadata": {
+      "client": "OpenDirector"
+     },
+     "aspect_ratio": "16:9"
+    }
+   },
+   {
+    "key": "cda88404-f7d9-5860-84cc-13261b5f44e9",
+    "generation": "vgen_00000002",
+    "answer": 202,
+    "body": {
+     "model": "happywan",
+     "prompt": "A paper boat drifts across a calm pond at sunrise.",
+     "duration": 4,
+     "resolution": "720p",
+     "metadata": {
+      "client": "OpenDirector"
+     },
+     "aspect_ratio": "16:9"
+    }
+   },
+   {
+    "key": "46214f99-6759-5126-82e5-a3e4238d0efd",
+    "generation": "vgen_00000003",
+    "answer": 202,
+    "body": {
+     "model": "happywan",
+     "prompt": "A paper boat drifts across a calm pond at sunrise.",
+     "duration": 4,
+     "resolution": "720p",
+     "metadata": {
+      "client": "OpenDirector"
+     },
+     "aspect_ratio": "16:9"
+    }
+   },
+   {
+    "key": "1826871a-90f8-5813-8866-a2dbc640b63f",
+    "generation": "vgen_00000004",
+    "answer": 202,
+    "body": {
+     "model": "happywan",
+     "prompt": "The boat crosses the pond as the sun climbs.",
+     "duration": 4,
+     "resolution": "720p",
+     "metadata": {
+      "client": "OpenDirector"
+     },
+     "generate_audio": false,
+     "first_frame_url": "file_11111111111111111111111111111111",
+     "last_frame_url": "file_22222222222222222222222222222222"
+    }
+   }
+  ]
+ },
+ {
+  "step": "pictures loopling received",
+  "uploads": 2
+ },
+ {
+  "step": "shapes offered for pixverse-v7",
+  "shapes": [
+   "Auto",
+   "21:9",
+   "16:9",
+   "3:2",
+   "4:3",
+   "1:1",
+   "3:4",
+   "2:3",
+   "9:16"
+  ]
+ }
+]

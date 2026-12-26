@@ -1,0 +1,80 @@
+OpenDirector at a221eb600bd82b0fbfb16e3d58744d2221b64c94. Scratch runs, not part of the change: a process runs one job against a double of the service and is killed at the named moment; a second process then starts the app on the same project.
+In the last two parts nothing is killed. In the first of them the answer to the order is lost, and the repeat runs with SSL_CERT_FILE naming a file that is not there. In the second the app is closed normally while the order is open, and the repeat that the next start makes by itself runs into the same missing file. After each comes another start, then a repeat with the certificates back.
+"calls" are the requests the double received in that step, with the start of the Idempotency-Key. "recovered by hand" calls the recovery behind Check the original task again directly. For a job that a crash left running, the page offers Cancel alone, so there that line shows what the kept request would do, not something a user can press. The double refuses with an empty balance where no clip is wanted.
+
+== crash_probe
+== loopling, killed during: upload
+   accepted: accepted []
+   killed at [('upload', '')]
+   before the next start: status running, phase submit, recovery submit, resumeAllowed False, external None, category None, message None, calls []
+   after the next start : status running, phase submit, recovery submit, resumeAllowed False, external None, category None, message None, calls []
+   recovered by hand    : status failed, phase submit, recovery retry, resumeAllowed False, external None, category quota, message 模型账户余额或套餐额度不足。, calls [('upload', ''), ('submit', 'f9e856a7')]
+== loopling, killed during: submit
+   accepted: accepted []
+   killed at [('submit', 'ba8ccb97')]
+   before the next start: status running, phase submit, recovery submit, resumeAllowed False, external None, category None, message None, calls []
+   after the next start : status running, phase submit, recovery submit, resumeAllowed False, external None, category None, message None, calls []
+   recovered by hand    : status interrupted, phase submit, recovery submit, resumeAllowed True, external None, category submission_unknown, message 模型账户余额或套餐额度不足。, calls [('submit', 'ba8ccb97')]
+== loopling, killed during: poll
+   accepted: accepted []
+   killed at [('submit', 'ca08844c'), ('poll', '')]
+   before the next start: status running, phase poll, recovery submit, resumeAllowed False, external vgen_00000001, category None, message None, calls []
+   after the next start : status failed, phase poll, recovery retry, resumeAllowed False, external vgen_00000001, category provider, message 供应商任务已取消。, calls [('poll', '')]
+== higgsfield_open, killed during: submit
+   accepted: accepted []
+   killed at [('submit', '5fa957d6')]
+   before the next start: status running, phase submit, recovery submit, resumeAllowed False, external None, category None, message None, calls []
+   after the next start : status running, phase submit, recovery submit, resumeAllowed False, external None, category None, message None, calls []
+   recovered by hand    : status failed, phase submit, recovery retry, resumeAllowed False, external None, category authentication, message 生成服务鉴权失败。, calls [('submit', '5fa957d6')]
+== higgsfield_open, killed during: upload
+   accepted: accepted []
+   killed at [('upload', '')]
+   before the next start: status running, phase submit, recovery submit, resumeAllowed False, external None, category None, message None, calls []
+   after the next start : status running, phase submit, recovery submit, resumeAllowed False, external None, category None, message None, calls []
+   recovered by hand    : status interrupted, phase submit, recovery submit, resumeAllowed True, external None, category temporary, message 生成服务连接超时或中断。, calls [('upload', '')]
+exit 0
+== crash_repeat
+== loopling, killed during: repeat
+   accepted: accepted []
+   first answer lost    : status interrupted, phase submit, recovery submit, resumeAllowed True, external None, category submission_unknown, message 生成请求的提交结果不明。, calls [('submit', 'c472860e')]
+   killed at [('submit', 'c472860e'), ('submit', 'c472860e')]
+   before the next start: status running, phase submit, recovery submit, resumeAllowed False, external None, category None, message None, calls []
+   after the next start : status interrupted, phase submit, recovery submit, resumeAllowed True, external None, category submission_unknown, message 模型账户余额或套餐额度不足。, calls [('submit', 'c472860e')]
+== higgsfield_open, killed during: repeat
+   accepted: accepted []
+   first answer lost    : status interrupted, phase submit, recovery submit, resumeAllowed True, external None, category submission_unknown, message 生成请求的提交结果不明。, calls [('submit', '1cc5b2e0')]
+   killed at [('submit', '1cc5b2e0'), ('submit', '1cc5b2e0')]
+   before the next start: status running, phase submit, recovery submit, resumeAllowed False, external None, category None, message None, calls []
+   after the next start : status failed, phase submit, recovery retry, resumeAllowed False, external None, category authentication, message 生成服务鉴权失败。, calls [('submit', '1cc5b2e0')]
+exit 0
+== crash_later
+== loopling, killed during: reupload
+   accepted: accepted []
+   closed in the first upload: status interrupted, phase submit, recovery submit, resumeAllowed True, external None, category None, message None, calls [('upload', '')]
+   before the next start: status interrupted, phase submit, recovery submit, resumeAllowed True, external None, category None, message None, calls []
+   killed at [('upload', '')]
+   before the next start: status running, phase submit, recovery submit, resumeAllowed False, external None, category None, message None, calls []
+   after the next start : status failed, phase submit, recovery retry, resumeAllowed False, external None, category quota, message 模型账户余额或套餐额度不足。, calls [('upload', ''), ('submit', '5d2106f9')]
+== loopling, killed during: resubmit
+   accepted: accepted []
+   closed in the first upload: status interrupted, phase submit, recovery submit, resumeAllowed True, external None, category None, message None, calls [('upload', '')]
+   before the next start: status interrupted, phase submit, recovery submit, resumeAllowed True, external None, category None, message None, calls []
+   killed at [('upload', ''), ('submit', '8c7e0517')]
+   before the next start: status running, phase submit, recovery submit, resumeAllowed False, external None, category None, message None, calls []
+   after the next start : status interrupted, phase submit, recovery submit, resumeAllowed True, external None, category submission_unknown, message 模型账户余额或套餐额度不足。, calls [('submit', '8c7e0517')]
+exit 0
+== local_repeat
+== loopling, the repeat fails on this machine
+   order                       : status interrupted, recovery submit, resumeAllowed True, external None, category submission_unknown, message 生成请求的提交结果不明。, calls [('POST', '/v1/video/generations', '921e0407')]
+   repeat-without-certificates : status failed, recovery submit, resumeAllowed True, external None, category submission_unknown, message 生成或本地保存失败，请检查服务和磁盘；不会自动重新提交。, calls []
+   next-start                  : status failed, recovery submit, resumeAllowed True, external None, category submission_unknown, message 生成或本地保存失败，请检查服务和磁盘；不会自动重新提交。, calls []
+   repeat                      : status failed, recovery retry, resumeAllowed False, external vgen_00000001, category provider, message 供应商任务已取消。, calls [('POST', '/v1/video/generations', '921e0407'), ('GET', '/v1/video/generations/vgen_00000001', '')]
+exit 0
+== local_closed
+== loopling, closed during the request, and the repeat of the next start fails on this machine
+   order-then-close            : status interrupted, recovery submit, resumeAllowed True, external None, category None, message None, calls [('POST', '/v1/video/generations', '4522ebcb')]
+   start-without-certificates  : status failed, recovery submit, resumeAllowed True, external None, category submission_unknown, message 生成或本地保存失败，请检查服务和磁盘；不会自动重新提交。, calls []
+   next-start                  : status failed, recovery submit, resumeAllowed True, external None, category submission_unknown, message 生成或本地保存失败，请检查服务和磁盘；不会自动重新提交。, calls []
+   repeat                      : status failed, recovery retry, resumeAllowed False, external vgen_00000001, category provider, message 供应商任务已取消。, calls [('POST', '/v1/video/generations', '4522ebcb'), ('GET', '/v1/video/generations/vgen_00000001', '')]
+exit 0
+CRASHDONE
