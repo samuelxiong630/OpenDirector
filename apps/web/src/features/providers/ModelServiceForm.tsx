@@ -859,6 +859,9 @@ export function ModelServiceForm({
         {value.protocol === "higgsfield_open" && (
           <p className="cw-model-note">{t("models.service.higgsfieldNote")}</p>
         )}
+        {value.protocol === "loopling" && (
+          <p className="cw-model-note">{t("models.service.looplingNote")}</p>
+        )}
         {value.protocol === "openrouter" && (
           <p className="cw-model-note">{t("models.service.openrouterNote")}</p>
         )}

@@ -61,6 +61,7 @@ export function ModelCapabilityCard({
     "higgsfield_open",
     "sandai_magi",
     "opendev_magi",
+    "loopling",
   ].includes(connection.protocol);
   const nativeKey = `${connection.protocol}:${modelId}`;
   const [native, setNative] = useState<{
@@ -181,6 +182,8 @@ export function ModelCapabilityCard({
               ? "models.service.sandMagiSummary"
             : connection.protocol === "opendev_magi"
               ? "models.service.opendevMagiSummary"
+              : connection.protocol === "loopling"
+              ? "models.service.looplingSummary"
               : officialPreview
               ? "models.service.klingOfficialPreviewSummary"
               : klingPreview
@@ -225,6 +228,8 @@ export function ModelCapabilityCard({
               ? "models.service.sandMagiReferences"
             : connection.protocol === "opendev_magi"
               ? "models.service.opendevMagiReferences"
+              : connection.protocol === "loopling"
+              ? "models.service.looplingReferences"
               : officialPreview
               ? "models.service.klingOfficialPreviewReferences"
               : klingPreview

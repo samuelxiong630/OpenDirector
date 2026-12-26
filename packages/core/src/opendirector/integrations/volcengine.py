@@ -95,13 +95,14 @@ class VolcengineGeneration:
     async def _retry_read(self, operation):
         return await retry_poll(operation, self.retry_delays)
 
-    async def resume_result(self, config, suffix, url, *, public_only=False):
+    async def resume_result(self, config, suffix, url, *, public_only=False, video_cache=None):
         ark_video = bool(config and config.get('kind') == 'video' and input_rules(config)['profile'] == 'seedance-2.6')
         public_only = public_only or ark_video
         secrets = (config['apiKey'],) if config else ()
         try:
             async with download_client(pinned=public_only, event_hooks=MODEL_HTTP_HOOKS, transport=self.transport, trust_env=not ark_video and trust_environment(url, config=config), timeout=httpx.Timeout(240, connect=15)) as client:
-                return suffix, await self._download(client, url, secrets=secrets, public_only=public_only)
+                return suffix, await self._download(client, url, secrets=secrets, public_only=public_only,
+                                                    video_cache=video_cache, suffix=suffix)
         except httpx.TimeoutException:
             raise transport_failure('download', timeout=True) from None
         except httpx.HTTPError:
