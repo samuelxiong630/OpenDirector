@@ -14,12 +14,14 @@ const BY_MESSAGE: Record<string, MessageKey> = {
   "Harness 未返回可用的生成结果。": "models.harness.generationFailed",
   "当前 Codex 模型不支持图片输入，请在 Codex 中选择支持图片的模型。": "models.harness.referenceImageUnsupported",
   "原请求的 Higgsfield API Key ID 已变化，请恢复原连接后再恢复任务。": "errors.generationFailure.higgsfieldAccount",
+  "原请求使用的 loopling API Key 已变化，请恢复原 Key 后再恢复任务。": "errors.generationFailure.looplingKey",
   "供应商判定提示词或参考图片违反内容政策，已拒绝生成。": "errors.generationFailure.policy",
   "生成服务拒绝了输入内容或参数。": "errors.generationFailure.input",
   "所选音色不存在或不可用。": "errors.generationFailure.voiceNotFound",
   "生成服务拒绝了参考素材。": "errors.generationFailure.reference",
   "生成服务鉴权失败。": "errors.generationFailure.authentication",
   "当前账户没有调用该模型的权限。": "errors.generationFailure.permission",
+  "生成服务拒绝了访问请求。": "errors.generationFailure.permission",
   "模型账户余额或套餐额度不足。": "errors.generationFailure.quota",
   "模型调用频率或配额受限。": "errors.generationFailure.rateLimit",
   "模型服务繁忙或请求受限。": "errors.generationFailure.rateLimit",
@@ -143,6 +145,12 @@ function downloadReason(failure: GenerationFailure): MessageKey | undefined {
     return BY_CATEGORY[failure.category];
 }
 
+function submissionReason(failure: GenerationFailure): MessageKey | undefined {
+  const exact = BY_MESSAGE[failure.message];
+  if (exact !== "errors.generationFailure.submissionUnknown" &&
+      exact !== "errors.generationFailure.protocol") return exact;
+}
+
 export function generationFailureMessage(
   failure: GenerationFailure,
   t: Translate = defaultTranslate,
@@ -223,10 +231,13 @@ export function videoGenerationIssue(
   const stage = error?.stage ?? job.phase;
   if (error?.category === "submission_unknown" ||
       (job.recovery === "review" && stage === "submit" && !job.externalTaskId && !error)) {
+    const reason = error && submissionReason(error);
     return {
       kind: "unknown",
       title: t("generation.videoIssue.unknown"),
-      detail: t("generation.videoIssue.checkSubmission"),
+      detail: reason
+        ? t("generation.videoIssue.checkRepeat", { reason: t(reason) })
+        : t("generation.videoIssue.checkSubmission"),
     };
   }
   if (stage === "download" || job.recovery === "download" ||

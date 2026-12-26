@@ -131,6 +131,23 @@ test("generation projection refreshes on live revision changes at the same curso
     ));
     assert.equal(unknown.videoIssue?.kind, "unknown");
     assert.equal(generationTaskActions(unknown, true).recover, false);
+    for (const [message, detail, status] of [
+      ["生成请求的提交结果不明。", /是否已受理|received the request/],
+      ["生成服务返回了无法识别或不完整的结果。", /是否已受理|received the request/],
+      ["模型账户余额或套餐额度不足。", /余额|balance/],
+      ["生成服务拒绝了访问请求。", /调用权限|permissions/],
+      ["原请求使用的 loopling API Key 已变化，请恢复原 Key 后再恢复任务。", /恢复原 Key|Restore the original key/],
+      ["生成或本地保存失败，请检查服务和磁盘；不会自动重新提交。", /是否已受理|received the request/, "failed"],
+    ] as const) {
+      const repeat = project(videoFailure(
+        { status: status ?? "interrupted", phase: "submit", externalTaskId: null, recovery: "submit", resumeAllowed: true },
+        { ...transport, category: "submission_unknown", stage: "submit", message },
+      ));
+      assert.equal(repeat.videoIssue?.kind, "unknown");
+      assert.match(repeat.videoIssue!.detail, detail);
+      assert.match(repeat.videoIssue!.detail, /确认前请勿重复提交|Do not submit it again/);
+      assert.equal(generationTaskActions(repeat, true).recover, true);
+    }
     assert.equal(generationTaskActions(project({ ...download, resumeAllowed: false }), true).recover, false);
     assert.equal(generationTaskActions(project({
       ...poll, cancelRequested: true, remoteCancellation: "confirmed",

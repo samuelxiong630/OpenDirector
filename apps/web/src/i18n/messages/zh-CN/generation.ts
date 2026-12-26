@@ -451,6 +451,7 @@ export const generation = {
   "generation.videoIssue.save": "结果保存失败",
   "generation.videoIssue.interrupted": "视频生成中断",
   "generation.videoIssue.checkSubmission": "请先在服务商控制台核对请求是否已受理，确认前请勿重复提交。",
+  "generation.videoIssue.checkRepeat": "{reason}请先在服务商控制台核对请求是否已受理，确认前请勿重复提交。",
   "generation.videoIssue.checkDownload": "视频已生成。请从原任务下载，避免重复付费。",
   "generation.videoIssue.checkOriginal": "服务商可能仍在生成视频。请先查询原任务，请勿重复提交。",
   "generation.videoIssue.checkStorage": "请检查项目目录和磁盘剩余空间，再恢复原任务。",

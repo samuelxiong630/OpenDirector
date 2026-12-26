@@ -402,6 +402,14 @@ test("Generation Failure Text — failure / setActiveLocale", () => {
     setActiveLocale("zh-CN");
     assert.match(generationFailureMessage(value), /恢复原连接/);
   }
+  {
+    const value = failure({ category: "submission_unknown", stage: "submit",
+      message: "原请求使用的 loopling API Key 已变化，请恢复原 Key 后再恢复任务。" });
+    setActiveLocale("en-US");
+    assert.match(generationFailureMessage(value), /Restore the original key/);
+    setActiveLocale("zh-CN");
+    assert.match(generationFailureMessage(value), /恢复原 Key/);
+  }
   // non-public download DNS explains the cause in both languages
   {
     const value = failure({

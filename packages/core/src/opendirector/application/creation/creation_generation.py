@@ -358,6 +358,9 @@ class CreationGeneration(GenerationRuntime):
                 if frames:
                     params['arkFrames'] = frames
             return params
+        if spec.kind == 'video' and config['protocol'] == 'loopling':
+            from opendirector.domain.providers.loopling import parameters as loopling_parameters
+            return loopling_parameters(config, intent, sum(records[r['assetId']]['kind'] == 'image' for r in node['referenceRoles']))
         if spec.kind == 'video' and config['protocol'] == 'higgsfield_open':
             has_images = any(records[key]['kind'] == 'image' for key in node['referenceIds'])
             params = higgsfield.parameters(config, intent, node['videoMode'], has_images)
@@ -694,7 +697,7 @@ class CreationGeneration(GenerationRuntime):
                     if requested_mode != 'submit' or await retry_storage_lock(self._dispatch_requires_explicit_recovery, latest):
                         return
             if requested_mode == 'download' and mode == 'remote':
-                fallback = await self._openrouter_signed_download(task, latest, pinned, mode)
+                fallback = await self._signed_download(task, latest, pinned, mode)
                 if fallback is None:
                     return
                 mode = 'download'
@@ -1734,8 +1737,8 @@ class CreationGeneration(GenerationRuntime):
             binding={'role': 'material', 'objectRef': asset_ref(asset)})
 
     @staticmethod
-    async def _openrouter_signed_download(task, job, pinned, mode):
-        if task.get('protocol') != 'openrouter' or mode != 'remote':
+    async def _signed_download(task, job, pinned, mode):
+        if task.get('protocol') not in {'openrouter', 'loopling'} or mode != 'remote':
             return None
         from opendirector.integrations.openrouter import is_credential_free_result_url
         snapshot_config = {**job.inputSnapshot.model.model_dump(mode='json'), 'apiKey': '', 'authMode': 'none'}
@@ -1812,7 +1815,7 @@ class CreationGeneration(GenerationRuntime):
                     # Keep the accepted adapter and download policy without current credentials.
                     config = {**job.inputSnapshot.model.model_dump(mode='json'), 'apiKey': '', 'authMode': 'none'}
                 else:
-                    fallback = await self._openrouter_signed_download(task, job, pinned, mode)
+                    fallback = await self._signed_download(task, job, pinned, mode)
                     if fallback is not None:
                         mode, config = 'download', fallback
                     else:

@@ -1,7 +1,7 @@
 """Explicit adapter profiles, not model-name guesses or online capability probes."""
 from urllib.parse import urlsplit
 from typing import Literal
-from opendirector.domain.rule_facts import (AGENT_IMAGE_BYTES, DEFAULT_VIDEO_BYTES,
+from opendirector.domain.rule_facts import (AGENT_IMAGE_BYTES, DEFAULT_VIDEO_BYTES, PROMPT_MAX_LENGTH,
     REFERENCE_CONTENT_PARTS, SEED_AUDIO_MODEL_PREFIX)
 from opendirector.domain.providers.video_capabilities import capability_fields, seedance_20_variant, seedance_25_variant
 from .providers import bailian, happywan, openrouter
@@ -10,7 +10,7 @@ from .providers.moss_speech import is_moss_speech
 from .providers.minimax_speech import MINIMAX_SPEECH_MODELS, MINIMAX_SPEECH_TEXT_CHARACTERS, is_minimax_speech
 from .projects import ProjectError
 from .providers.higgsfield import AUDIO_BYTES, IMAGE_BYTES, VIDEO_BYTES, PROFILE, RATIOS, validate_model
-from .providers import higgsfield, opendev_magi, runninghub_models
+from .providers import higgsfield, loopling, opendev_magi, runninghub_models
 from .providers.kling_models import KLING_MODELS, KLING_RATIOS, PREVIEW, PREVIEW_RATIOS, kling_capabilities
 from .providers.bigmodel_image import is_bigmodel_image
 from .providers.zhipu_speech import ZHIPU_DEFAULT_VOICE, ZHIPU_SPEECH_CHARACTERS, is_zhipu_speech
@@ -90,6 +90,15 @@ def _adapter_rules(config):
                      maxImages=10 if config.get('nextLabsToken') else 0, imageBytes=30_000_000, requestBytes=410_000_000, maxPromptCharacters=opendev_magi.PROMPT_LIMIT,
                      videoModes=['first_frame', 'reference'], frameRoles=[],
                      aspectRatios=list(RATIOS), generateAudioOptions=[True, False])
+        return rules
+    if config.get('protocol') == loopling.PROTOCOL:
+        video = loopling.validate_model(config)
+        rules.update(profile=loopling.PROFILE, allowedKinds=['text', 'image'] if video.frames else ['text'],
+                     maxImages=len(video.frames), imageBytes=loopling.IMAGE_BYTES,
+                     requestBytes=2 * loopling.IMAGE_BYTES + 2 * 1024 * 1024,
+                     maxPromptCharacters=min(video.prompt, PROMPT_MAX_LENGTH),
+                     frameRoles=list(video.frames), aspectRatios=list(video.ratios),
+                     generateAudioOptions=[True, False] if video.silent else [True])
         return rules
     if kind == 'image' and config.get('protocol') == 'bailian_image':
         bailian.validate_connection(kind, config)

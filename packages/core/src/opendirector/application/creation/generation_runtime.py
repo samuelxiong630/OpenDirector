@@ -160,10 +160,13 @@ class GenerationRuntime(ABC):
             return 'download'
         if task.get('phase') == 'queued' or (details.get('stage') == 'submit' and details.get('providerCode') == 'submission_not_sent'):
             return 'submit'
+        if (task.get('protocol') == 'loopling' and details.get('stage') in {'prepare', 'submit'}
+                and details.get('category') != 'submission_unknown'):
+            return 'retry'
         if (details.get('stage') == 'submit' and details.get('httpStatus') in {400, 401, 402, 403, 404, 413, 422, 429}
                 and details.get('category') not in {'submission_unknown', 'local', 'protocol'}):
             return 'retry'  # An explicit continuation may create a new attempt.
-        if task.get('protocol') == 'higgsfield_open':
+        if task.get('protocol') in {'higgsfield_open', 'loopling'}:
             submission = cache.submission()
             if submission:
                 return 'remote' if submission.get('remote') else 'submit'
@@ -184,7 +187,7 @@ class GenerationRuntime(ABC):
         if hasattr(self.provider, 'generate_all'):
             return tuple(await self.provider.generate_all(config, task, submitted,
                 result_ready=result_ready, recovery_cache=cache))
-        if task.get('protocol') in {'higgsfield_open', 'opendev_magi', 'sandai_magi', 'openrouter'}:
+        if task.get('protocol') in {'higgsfield_open', 'opendev_magi', 'sandai_magi', 'openrouter', 'loopling'}:
             suffix, data = await self.provider.generate(config, task, submitted,
                 result_ready=result_ready, recovery_cache=cache)
         elif hasattr(self.provider, 'resume_result'):
@@ -450,6 +453,9 @@ class GenerationRuntime(ABC):
                 try:
                     if task['status'] != 'succeeded':
                         try:
+                            if (task.get('protocol') == 'loopling' and not task.get('externalTaskId') and task.get('errorDetails')
+                                    and not task['errorDetails'].get('httpStatus') and (cache.submission() or {}).get('payload')):
+                                task['errorDetails'].update(category='submission_unknown', stage='submit')
                             task['recovery'] = self._persisted_recovery(task, pinned)
                         except (ProjectError, OSError):
                             task['recovery'] = 'review'

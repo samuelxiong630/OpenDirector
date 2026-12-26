@@ -107,6 +107,19 @@ test("Provider Presets — BigModel video uses its native endpoint and preserves
       assert.equal(PROVIDER_PRESETS.find((item) => item.id === id)?.url, url);
     }
   }
+  {
+    const preset = PROVIDER_PRESETS.find((item) => item.id === "loopling")!;
+    assert.deepEqual([preset.url, preset.protocol, preset.kinds], ["https://loopling.ai/v1", "loopling", ["video"]]);
+    assert.ok(PROTOCOL_OPTIONS.video.some(([protocol]) => protocol === "loopling"));
+    const options = providerOptions("video").map((item) => item.id);
+    assert.ok(options.indexOf("loopling") > options.indexOf("opendev-seedance"));
+    const model: ModelConfig = { id: "saved-model", kind: "video", modelId: "kling-4.5", url: preset.url, protocol: "loopling",
+      connectionType: "api", authMode: "bearer",
+      inputRules: { profile: "", allowedKinds: [], maxImages: 0, maxVideos: 0, maxAudios: 0, videoModes: [] } };
+    assert.equal(providerPresetFor(model), "loopling");
+    const framed = { ...model, inputRules: { ...model.inputRules, aspectRatios: ["16:9", "1:1"] } };
+    assert.deepEqual(backendAspectRatios({ mode: "video", videoMode: "first-last" }, framed), ["auto", "16:9", "1:1"]);
+  }
   // BigModel offers GLM-Image with a localized label and a persistent provider identity
   {
     const preset = PROVIDER_PRESETS.find((item) => item.id === "bigmodel")!;

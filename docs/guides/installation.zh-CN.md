@@ -191,4 +191,4 @@ if ($LASTEXITCODE -ne 0) { throw "install_source.py ($LASTEXITCODE)" }
 
 ### 保存大尺寸生成视频
 
-在 **设置 → 通用 → 生成视频保存上限** 调整 vLLM-Omni 和 FastH3-Omni 的 MP4 成片上限。默认 256 MiB，最高 1 GiB。超限后可从生成历史打开限额设置，修改后恢复原任务，不必重新生成。其他供应商和媒体的限制不变。下载缓存、入库暂存和最终文件可能短暂并存，建议预留约三倍文件大小。自托管管理员可在 Host 上设置 `OPENDIRECTOR_GENERATED_VIDEO_MAX_MIB`（1–1024 的整数），作为未保存用户偏好时的默认值。
+在 **设置 → 通用 → 生成视频保存上限** 调整 vLLM-Omni、FastH3-Omni 和 loopling 的 MP4 成片上限。默认 256 MiB，最高 1 GiB。超限后可从生成历史打开限额设置，修改后恢复原任务，不必重新生成。其他供应商和媒体的限制不变。下载缓存、入库暂存和最终文件可能短暂并存，建议预留约三倍文件大小。自托管管理员可在 Host 上设置 `OPENDIRECTOR_GENERATED_VIDEO_MAX_MIB`（1–1024 的整数），作为未保存用户偏好时的默认值。

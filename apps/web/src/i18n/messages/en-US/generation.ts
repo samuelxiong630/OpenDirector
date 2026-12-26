@@ -493,6 +493,7 @@ export const generation = {
   "generation.videoIssue.save": "Could not save the result",
   "generation.videoIssue.interrupted": "Video generation interrupted",
   "generation.videoIssue.checkSubmission": "Check whether the provider received the request. Do not submit it again until you know.",
+  "generation.videoIssue.checkRepeat": "{reason} Check whether the provider received the request. Do not submit it again until you know.",
   "generation.videoIssue.checkDownload": "The video was generated. Use the original task to avoid duplicate charges.",
   "generation.videoIssue.checkOriginal": "The provider may still be working. Check the original task before submitting again.",
   "generation.videoIssue.checkStorage": "Check the project folder and free disk space before resuming the original task.",
